@@ -1,30 +1,27 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart'; // นำเข้าแพ็กเกจหลักของ Flutter เพื่อใช้สร้าง UI แบบ Material Design
 
-// ฟังก์ชันหลักที่รันแอปพลิเคชัน Flutter
+// ฟังก์ชัน main เป็นจุดเริ่มต้น (Entry Point) ของแอปพลิเคชัน
 void main() {
-  runApp(const MyApp());
+  runApp(const MyApp()); // คำสั่งรันคลาส MyApp ให้เริ่มทำงานเป็นแอปฯ
 }
 
-// Widget หลักของแอปฯ ที่ใช้กำหนด Theme และ Routes
+// คลาส MyApp เป็น Stateless Widget สำหรับตั้งค่าเบื้องต้นของแอปฯ
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  const MyApp({super.key}); // คอนสตรัคเตอร์ของคลาส MyApp
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo', // ชื่อแอปพลิเคชัน
-      theme: ThemeData(
-        // กำหนด Theme หลักของแอปฯ
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: Colors.deepPurple,
-        ), // เลือกสีหลัก
+    return MaterialApp( // เป็น Widget หลักที่คุมภาพรวมของแอปฯ ทั้งหมด
+      title: 'Flutter Demo', // กำหนดชื่อของแอปพลิเคชัน
+      theme: ThemeData( // กำหนดรูปแบบ (Theme) ของแอปฯ
+        colorScheme: ColorScheme.fromSeed( // สร้างชุดสีจากสีหลักที่กำหนด
+          seedColor: Colors.deepPurple, // ใช้สีม่วงเข้มเป็นสีตั้งต้น
+        ),
       ),
-      initialRoute: '/', // กำหนดหน้าจอแรกที่เริ่มต้น
-      routes: {
-        // กำหนดเส้นทาง (Routes) สำหรับการนำทาง
-        '/': (context) => const MyHomePage(), // หน้าจอหลัก (ข้อมูลส่วนตัว)
-        '/second': (context) =>
-            const SecondPage(), // หน้าจอที่สอง (โปรไฟล์แบบ TikTok)
+      initialRoute: '/', // กำหนดชื่อเส้นทาง (Route) แรกที่จะให้แสดงเมื่อเปิดแอปฯ
+      routes: { // การกำหนดแผนที่เส้นทาง (Route Map) สำหรับการเปลี่ยนหน้า
+        '/': (context) => const MyHomePage(), // ถ้าเรียก '/' ให้ไปที่หน้า MyHomePage
+        '/second': (context) => const SecondPage(), // ถ้าเรียก '/second' ให้ไปที่หน้า SecondPage
       },
     );
   }
@@ -36,49 +33,44 @@ class MyApp extends StatelessWidget {
 class MyHomePage extends StatelessWidget {
   const MyHomePage({super.key});
 
-  // เมธอดสำหรับสร้าง Row ข้อมูลแต่ละรายการ
+  // ฟังก์ชันช่วย (Helper Method) สำหรับสร้างแถวข้อมูล เพื่อไม่ต้องเขียนโค้ดซ้ำ
   Widget _buildInfoRow(
-    IconData icon,
-    Color bgColor,
-    String label,
-    String value,
-  ) {
-    return Container(
-      padding: EdgeInsets.all(14), // ช่องว่างภายใน (Padding)
-      decoration: BoxDecoration(
-        color: Colors.grey[50], // สีพื้นหลังเทาอ่อนมาก
-        borderRadius: BorderRadius.circular(12), // มุมโค้งมน
+      IconData icon, // รับข้อมูลไอคอนที่จะใช้
+      Color bgColor, // รับสีพื้นหลังของไอคอน
+      String label,  // รับข้อความหัวข้อ
+      String value,  // รับข้อมูลที่จะแสดง
+      ) {
+    return Container( // กล่องสำหรับจัดกลุ่มข้อมูลแต่ละแถว
+      padding: EdgeInsets.all(14), // ระยะห่างภายในกล่อง 14 พิกเซล
+      decoration: BoxDecoration( // การตกแต่งกล่อง
+        color: Colors.grey[50], // พื้นหลังสีเทาจางๆ
+        borderRadius: BorderRadius.circular(12), // ทำขอบโค้ง 12 พิกเซล
       ),
-      child: Row(
-        // จัดเรียงแนวนอน
+      child: Row( // จัดเรียงข้อมูลในแนวราบ (Icon + Text)
         children: [
-          // ส่วนของไอคอน
-          Container(
-            padding: EdgeInsets.all(10),
+          Container( // กล่องสำหรับใส่ไอคอน
+            padding: EdgeInsets.all(10), // ระยะห่างรอบไอคอน
             decoration: BoxDecoration(
-              color: bgColor, // สีพื้นหลังไอคอนที่ส่งเข้ามา
-              borderRadius: BorderRadius.circular(10),
+              color: bgColor, // ใช้สีที่ส่งมาจากพารามิเตอร์
+              borderRadius: BorderRadius.circular(10), // ขอบโค้ง 10 พิกเซล
             ),
-            child: Icon(icon, size: 28, color: Colors.grey[700]), // ไอคอน
+            child: Icon(icon, size: 28, color: Colors.grey[700]), // แสดงไอคอนขนาด 28
           ),
-          SizedBox(width: 15), // ช่องว่างระหว่างไอคอนกับข้อความ
-          // ส่วนของข้อความ
-          Expanded(
-            // ใช้ Expanded เพื่อให้ Column นี้ใช้พื้นที่ที่เหลือทั้งหมด
-            child: Column(
-              // จัดเรียงแนวตั้ง
-              crossAxisAlignment: CrossAxisAlignment.start, // จัดข้อความชิดซ้าย
+          SizedBox(width: 15), // เว้นระยะห่างแนวนอน 15 พิกเซล
+          Expanded( // ใช้พื้นที่ที่เหลือทั้งหมดใน Row สำหรับ Column ข้อความ
+            child: Column( // จัดเรียงข้อความ 2 บรรทัดในแนวตั้ง
+              crossAxisAlignment: CrossAxisAlignment.start, // จัดข้อความให้ชิดซ้าย
               children: [
                 Text(
-                  label, // หัวข้อ/ป้ายกำกับ
-                  style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+                  label, // แสดงหัวข้อ (เช่น เบอร์โทรศัพท์)
+                  style: TextStyle(fontSize: 14, color: Colors.grey[600]), // กำหนดขนาดและสีตัวอักษร
                 ),
-                SizedBox(height: 4),
+                SizedBox(height: 4), // เว้นระยะห่างระหว่างบรรทัด 4 พิกเซล
                 Text(
-                  value, // ค่าของข้อมูล
+                  value, // แสดงข้อมูลจริง
                   style: TextStyle(
                     fontSize: 16,
-                    fontWeight: FontWeight.w500,
+                    fontWeight: FontWeight.w500, // กำหนดความหนาของตัวอักษรระดับปานกลาง
                     color: Colors.grey[800],
                   ),
                 ),
@@ -92,18 +84,16 @@ class MyHomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        // พื้นที่ปลอดภัย (ไม่ทับ Notch/Status bar)
-        child: Column(
+    return Scaffold( // โครงสร้างพื้นฐานของหน้าจอ
+      body: SafeArea( // ป้องกันเนื้อหาไปทับกับแถบแจ้งเตือนหรือรอยบากของโทรศัพท์
+        child: Column( // จัดเรียง Header และเนื้อหาในแนวตั้ง
           children: [
-            // ส่วนหัว (Header)
-            Container(
+            Container( // ส่วนหัวของหน้าจอ (Header)
               decoration: BoxDecoration(
-                color: Colors.teal[100],
-              ), // พื้นหลังสีฟ้าอมเขียวอ่อน
-              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20),
-              child: Center(
+                color: Colors.teal[100], // พื้นหลังสีเขียวหัวเป็ดอ่อน
+              ),
+              padding: EdgeInsets.symmetric(horizontal: 20, vertical: 20), // ระยะห่างขอบแนวนอนและแนวตั้ง
+              child: Center( // จัดเนื้อหาตรงกลาง
                 child: Column(
                   children: [
                     Text(
@@ -114,40 +104,37 @@ class MyHomePage extends StatelessWidget {
                         color: Colors.blueGrey[800],
                       ),
                     ),
-                    SizedBox(height: 10),
-                    // รูปโปรไฟล์
-                    Container(
-                      padding: EdgeInsets.all(6),
+                    SizedBox(height: 10), // เว้นระยะห่าง 10 พิกเซล
+                    Container( // ส่วนของรูปโปรไฟล์
+                      padding: EdgeInsets.all(6), // ระยะห่างรอบรูป (เป็นเส้นขอบขาว)
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        borderRadius: BorderRadius.circular(80),
+                        borderRadius: BorderRadius.circular(80), // ทำวงกลมล้อมรูป
                       ),
-                      child: ClipOval(
-                        // ตัดรูปให้เป็นวงกลม
-                        child: Image.network(
+                      child: ClipOval( // ตัดรูปให้เป็นวงกลมพอดี
+                        child: Image.network( // ดึงรูปภาพมาจากอินเทอร์เน็ต
                           "https://preview.redd.it/some-8-bit-characters-i-did-a-long-time-ago-v0-flneh587u2ue1.png?format=png&auto=webp&s=884e31c1eeb3a5476c5e51e1d759f86acda1f6b0",
-                          width: 150,
-                          height: 150,
-                          fit: BoxFit.cover,
+                          width: 150, // ความกว้างรูป
+                          height: 150, // ความสูงรูป
+                          fit: BoxFit.cover, // ให้รูปขยายเต็มพื้นที่วงกลม
                         ),
                       ),
                     ),
                     SizedBox(height: 10),
-                    Text("Thiraphat Jindasee"), // ชื่อ
-                    Text("Thiraphat.Jindasee@e-tech.ac.th"), // อีเมล
+                    Text("Thiraphat Jindasee"), // แสดงชื่อ
+                    Text("Thiraphat.Jindasee@e-tech.ac.th"), // แสดงอีเมล
                   ],
                 ),
               ),
             ),
 
-            // ส่วนข้อมูลรายการ
-            Container(
+            Container( // ส่วนเนื้อหาด้านล่างที่มีรายการข้อมูล
               padding: EdgeInsets.all(20),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "ข้อมูลส่วนตัว", // หัวข้อ
+                    "ข้อมูลส่วนตัว",
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w500,
@@ -155,7 +142,7 @@ class MyHomePage extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 15),
-                  // สร้างรายการข้อมูลแต่ละรายการ
+                  // เรียกใช้ฟังก์ชัน _buildInfoRow เพื่อแสดงข้อมูลแต่ละรายการ
                   _buildInfoRow(
                     Icons.phone,
                     Colors.green[100]!,
@@ -185,19 +172,18 @@ class MyHomePage extends StatelessWidget {
                   ),
                   SizedBox(height: 20),
 
-                  // ปุ่มเปลี่ยนหน้า
-                  SizedBox(
-                    width: double.infinity, // ให้ปุ่มกว้างเต็มพื้นที่
-                    child: ElevatedButton(
+                  SizedBox( // กล่องสำหรับกำหนดความกว้างของปุ่ม
+                    width: double.infinity, // ทำให้ปุ่มกว้างเต็มหน้าจอ
+                    child: ElevatedButton( // ปุ่มแบบนูน
                       onPressed: () => Navigator.pushNamed(
                         context,
                         '/second',
-                      ), // กำหนด Action เมื่อกด (ไปหน้า second)
+                      ), // เมื่อกดจะทำการ Navigator ไปยังเส้นทางที่ชื่อว่า '/second'
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blue[700],
-                        padding: EdgeInsets.symmetric(vertical: 15),
+                        backgroundColor: Colors.blue[700], // สีพื้นหลังปุ่ม
+                        padding: EdgeInsets.symmetric(vertical: 15), // ความสูงของปุ่ม
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
+                          borderRadius: BorderRadius.circular(30), // ทำปุ่มขอบมนวงรี
                         ),
                       ),
                       child: Text(
@@ -226,25 +212,25 @@ class MyHomePage extends StatelessWidget {
 class SecondPage extends StatelessWidget {
   const SecondPage({super.key});
 
-  // ฟังก์ชันช่วยสร้าง Column สถิติ เพื่อความสะอาดของโค้ด
+  // ฟังก์ชันช่วยสร้างข้อมูลตัวเลขสถิติด้านบน (เช่น ผู้ติดตาม)
   Widget _buildStatItem(String value, String label) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
+    return Column( // จัดวางตัวเลขและคำบรรยายในแนวตั้ง
+      mainAxisSize: MainAxisSize.min, // ใช้พื้นที่แนวตั้งเท่าที่จำเป็น
       children: [
         Text(
-          value,
+          value, // ตัวเลขสถิติ
           style: const TextStyle(
-            fontSize: 20, // ปรับขนาดตัวเลขให้เด่นชัดตามรูป
+            fontSize: 20,
             fontWeight: FontWeight.bold,
             color: Colors.black,
           ),
         ),
         const SizedBox(height: 2),
         Text(
-          label,
+          label, // ชื่อหัวข้อสถิติ
           style: TextStyle(
             fontSize: 13,
-            color: Colors.grey[400], // ใช้สีเทาอ่อนตามรูปตัวอย่าง
+            color: Colors.grey[400],
           ),
         ),
       ],
@@ -254,28 +240,26 @@ class SecondPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: AppBar(
+      backgroundColor: Colors.white, // กำหนดพื้นหลังของหน้าจอเป็นสีขาว
+      appBar: AppBar( // แถบด้านบนของหน้า
         backgroundColor: Colors.white,
-        elevation: 0,
-        automaticallyImplyLeading: false, // ลบปุ่มกดกลับออกเรียบร้อยแล้ว
+        elevation: 0, // ลบเงาใต้แถบ AppBar
+        automaticallyImplyLeading: false, // ปิดการแสดงปุ่มย้อนกลับอัตโนมัติ
       ),
-      body: SingleChildScrollView(
-        child: Column(
+      body: SingleChildScrollView( // ทำให้หน้าจอสามารถเลื่อนขึ้นลงได้หากข้อมูลล้นจอ
+        child: Column( // จัดวางเนื้อหาทั้งหมดเรียงต่อกันในแนวตั้ง
           children: [
-            // ส่วนที่ 1: รูปโปรไฟล์ + สถิติพร้อมเส้นคั่นแนวตั้ง
-            Padding(
+            Padding( // ส่วนแสดงรูปโปรไฟล์และสถิติ
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
+              child: Row( // จัดรูปโปรไฟล์และกลุ่มตัวเลขสถิติให้อยู่แนวเดียวกัน
                 children: [
-                  // --- รูปโปรไฟล์ ---
-                  Container(
+                  Container( // ตกแต่งขอบรอบรูปโปรไฟล์
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(color: Colors.grey[300]!, width: 1),
                     ),
                     child: ClipOval(
-                      child: Image.network(
+                      child: Image.network( // ดึงรูปเดิมมาแสดงผล
                         "https://preview.redd.it/some-8-bit-characters-i-did-a-long-time-ago-v0-flneh587u2ue1.png?format=png&auto=webp&s=884e31c1eeb3a5476c5e51e1d759f86acda1f6b0",
                         width: 90,
                         height: 90,
@@ -284,30 +268,25 @@ class SecondPage extends StatelessWidget {
                     ),
                   ),
 
-                  // --- ส่วนสถิติ 3 ช่อง พร้อมเส้นคั่น ---
-                  Expanded(
-                    child: IntrinsicHeight(
+                  Expanded( // ให้ส่วนสถิติกินพื้นที่ที่เหลือในแนวราบ
+                    child: IntrinsicHeight( // ทำให้เส้นคั่นแนวตั้ง (VerticalDivider) สูงเท่ากับข้อความ
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly, // กระจายพื้นที่ว่างเท่าๆ กัน
                         children: [
                           _buildStatItem("5", "กำลังติดตาม"),
-                          // เส้นคั่นที่ 1
-                          VerticalDivider(
+                          VerticalDivider( // เส้นแบ่งแนวตั้ง
                             color: Colors.grey[300],
                             thickness: 1,
                             indent: 0,
                             endIndent: 0,
                           ),
-
                           _buildStatItem("23 K", "ผู้ติดตาม"),
-                          // เส้นคั่นที่ 2
                           VerticalDivider(
                             color: Colors.grey[300],
                             thickness: 1,
                             indent: 0,
                             endIndent: 0,
                           ),
-
                           _buildStatItem("81 K", "ถูกใจและบันทึก"),
                         ],
                       ),
@@ -319,8 +298,7 @@ class SecondPage extends StatelessWidget {
 
             const SizedBox(height: 15),
 
-            // ส่วนที่ 2: ชื่อและไอคอน Verified
-            Padding(
+            Padding( // ส่วนแสดงชื่อและไอคอน Verified
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
@@ -329,46 +307,44 @@ class SecondPage extends StatelessWidget {
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(width: 5),
-                  Icon(Icons.verified, color: Colors.blue[400], size: 18),
+                  Icon(Icons.verified, color: Colors.blue[400], size: 18), // ไอคอนยืนยันตัวตนสีฟ้า
                 ],
               ),
             ),
 
             const SizedBox(height: 5),
 
-            // ส่วนที่ 3: TikTok ID
-            Padding(
+            Padding( // ส่วนแสดง TikTok ID
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
-                  Image.network(
+                  Image.network( // ไอคอนโลโก้ TikTok จิ๋ว
                     "https://cdn.pixabay.com/photo/2021/06/15/12/28/tiktok-6338432_1280.png",
                     width: 12,
                     height: 12,
                   ),
                   const SizedBox(width: 5),
-                  const Text("ืnorgornicky", style: TextStyle(fontSize: 14)),
+                  const Text("ืnorgornicky", style: TextStyle(fontSize: 14)), // ชื่อไอดี
                 ],
               ),
             ),
 
             const SizedBox(height: 20),
 
-            // ส่วนที่ 4: ปุ่ม Action
-            Padding(
+            Padding( // ส่วนของปุ่มติดตามและปุ่มแชร์
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
                 children: [
                   Expanded(
-                    flex: 5,
+                    flex: 5, // สัดส่วนพื้นที่ปุ่มติดตาม (ให้ยาวกว่าปุ่มแชร์)
                     child: ElevatedButton(
-                      onPressed: () {},
+                      onPressed: () {}, // ยังไม่ได้กำหนดฟังก์ชันเมื่อกด
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.yellow[600],
-                        foregroundColor: Colors.black,
+                        backgroundColor: Colors.yellow[600], // ปุ่มสีเหลือง
+                        foregroundColor: Colors.black, // ตัวอักษรสีดำ
                         elevation: 0,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4),
+                          borderRadius: BorderRadius.circular(4), // ขอบมนเหลี่ยมเล็กน้อย
                         ),
                         padding: const EdgeInsets.symmetric(vertical: 14),
                       ),
@@ -382,7 +358,7 @@ class SecondPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Container(
+                  Container( // กล่องตกแต่งสำหรับปุ่มแชร์
                     decoration: BoxDecoration(
                       border: Border.all(color: Colors.grey[300]!),
                       borderRadius: BorderRadius.circular(4),
@@ -402,23 +378,22 @@ class SecondPage extends StatelessWidget {
 
             const SizedBox(height: 30),
 
-            // ส่วนที่ 5: รูปภาพแสดงผล
-            Padding(
+            Padding( // ส่วนแสดงรูปภาพผลงานด้านล่าง
               padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Row(
+              child: Row( // จัดเรียงรูปภาพ 2 รูปคู่กัน
                 children: [
-                  Expanded(
+                  Expanded( // รูปที่ 1 ขยายให้เต็มครึ่งซ้าย
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
+                      borderRadius: BorderRadius.circular(8), // ขอบมน 8 พิกเซล
                       child: Image.network(
                         "https://preview.redd.it/trying-to-find-my-style-to-draw-cozy-toon-pictures-v0-llrrfb7himte1.jpeg?width=640&crop=smart&auto=webp&s=cd9813f84604a38f5a6fcb0305b3de6d1dbd2cf4",
-                        height: 250,
+                        height: 250, // กำหนดความสูง
                         fit: BoxFit.cover,
                       ),
                     ),
                   ),
-                  const SizedBox(width: 5),
-                  Expanded(
+                  const SizedBox(width: 5), // ระยะห่างระหว่างรูป
+                  Expanded( // รูปที่ 2 ขยายให้เต็มครึ่งขวา
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(8),
                       child: Image.network(
@@ -431,7 +406,7 @@ class SecondPage extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 50),
+            const SizedBox(height: 50), // เว้นระยะห่างด้านล่างสุดของหน้า
           ],
         ),
       ),
